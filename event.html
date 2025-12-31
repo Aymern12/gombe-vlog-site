@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ambassador Request - Gombe Vlog</title>
+  <style>
+    body { background-color: #0f0f0f; color: white; font-family: Arial, sans-serif; padding: 40px; }
+    input, textarea { width: 100%; padding: 10px; margin: 10px 0; border-radius: 6px; border: none; }
+    button { background-color: #00bfa5; color: white; border: none; padding: 12px; width: 100%; border-radius: 6px; font-size: 16px; cursor: pointer; }
+    button:hover { background-color: #009e88; }
+  </style>
+</head>
+<body>
+  <h2>Become an Ambassador</h2>
+  <input type="text" placeholder="Full Name">
+  <input type="text" placeholder="Instagram Username">
+  <input type="number" placeholder="Followers Count">
+  <textarea placeholder="Why do you want to be an ambassador?"></textarea>
+  <button id="submitAmbassador">Submit</button>
+  <p id="message" style="margin-top:15px; color:#00bfa5;"></p>
+  <br><br>
+  <a href="index.html" style="color:#00bfa5;">← Back to Home</a>
+
+  <script>
+    const submitBtn = document.getElementById("submitAmbassador");
+    const message = document.getElementById("message");
+
+    submitBtn.addEventListener("click", function(){
+      const name = document.querySelector('input[placeholder="Full Name"]').value;
+      const insta = document.querySelector('input[placeholder="Instagram Username"]').value;
+      const followers = document.querySelector('input[placeholder="Followers Count"]').value;
+      const reason = document.querySelector('textarea').value;
+
+      if(name && insta && followers && reason){
+        message.textContent = "Request submitted successfully! 🎉";
+
+        let submissions = JSON.parse(localStorage.getItem("submissions")) || [];
+        submissions.push({ form: "Ambassador", data: { name, insta, followers, reason } });
+        localStorage.setItem("submissions", JSON.stringify(submissions));
+
+        document.querySelector('input[placeholder="Full Name"]').value = "";
+        document.querySelector('input[placeholder="Instagram Username"]').value = "";
+        document.querySelector('input[placeholder="Followers Count"]').value = "";
+        document.querySelector('textarea').value = "";
+      } else {
+        message.textContent = "Please fill all fields ⚠️";
+      }
+    });
+  </script>
+</body>
+</html>

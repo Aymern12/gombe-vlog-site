@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Gombe Vlog</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 900px;
+      text-align: center;
+      animation: fadeIn 1.5s ease;
+    }
+
+    h1 {
+      font-size: 48px;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    p {
+      font-size: 18px;
+      opacity: 0.9;
+      margin-bottom: 40px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 30px 20px;
+      cursor: pointer;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .card span {
+      font-size: 40px;
+      display: block;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+
+    .footer {
+      margin-top: 40px;
+      font-size: 14px;
+      opacity: 0.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Gombe Vlog</h1>
+    <p>Connecting vendors, brands & events in one place</p>
+
+    <div class="cards">
+      <a href="vendor.html">
+        <div class="card">
+          <span>🏪</span>
+          <h3>Register Vendor</h3>
+          <small>Join our vendor network</small>
+        </div>
+      </a>
+
+      <a href="ads.html">
+        <div class="card">
+          <span>📢</span>
+          <h3>Submit Advertisement</h3>
+          <small>Promote your business</small>
+        </div>
+      </a>
+
+      <a href="ambassador.html">
+        <div class="card">
+          <span>🌟</span>
+          <h3>Become Ambassador</h3>
+          <small>Grow with our brand</small>
+        </div>
+      </a>
+
+      <a href="event.html">
+        <div class="card">
+          <span>🎉</span>
+          <h3>Plan an Event</h3>
+          <small>Let us handle your events</small>
+        </div>
+      </a>
+    </div>
+
+    <div class="footer">
+      © 2025 Gombe Vlog • All rights reserved
+    </div>
+  </div>
+
+</body>
+</html>

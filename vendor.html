@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register Vendor - Gombe Vlog</title>
+  <style>
+    body { background-color: #0f0f0f; color: white; font-family: Arial, sans-serif; padding: 40px; }
+    input, textarea { width: 100%; padding: 10px; margin: 10px 0; border-radius: 6px; border: none; }
+    button { background-color: #00bfa5; color: white; border: none; padding: 12px; width: 100%; border-radius: 6px; font-size: 16px; cursor: pointer; }
+    button:hover { background-color: #009e88; }
+  </style>
+</head>
+<body>
+  <h2>Register as Vendor</h2>
+  <input type="text" placeholder="Business Name">
+  <input type="text" placeholder="Phone / WhatsApp">
+  <input type="text" placeholder="Category">
+  <textarea placeholder="Description"></textarea>
+  <button id="submitVendor">Submit</button>
+  <p id="message" style="margin-top:15px; color:#00bfa5;"></p>
+  <br><br>
+  <a href="index.html" style="color:#00bfa5;">← Back to Home</a>
+
+  <script>
+    const submitBtn = document.getElementById("submitVendor");
+    const message = document.getElementById("message");
+
+    submitBtn.addEventListener("click", function(){
+      const business = document.querySelector('input[placeholder="Business Name"]').value;
+      const phone = document.querySelector('input[placeholder="Phone / WhatsApp"]').value;
+      const category = document.querySelector('input[placeholder="Category"]').value;
+      const description = document.querySelector('textarea').value;
+
+      if(business && phone && category && description){
+        message.textContent = "Vendor registered successfully! 🎉";
+
+        let submissions = JSON.parse(localStorage.getItem("submissions")) || [];
+        submissions.push({ form: "Vendor", data: { business, phone, category, description } });
+        localStorage.setItem("submissions", JSON.stringify(submissions));
+
+        document.querySelector('input[placeholder="Business Name"]').value = "";
+        document.querySelector('input[placeholder="Phone / WhatsApp"]').value = "";
+        document.querySelector('input[placeholder="Category"]').value = "";
+        document.querySelector('textarea').value = "";
+      } else {
+        message.textContent = "Please fill all fields ⚠️";
+      }
+    });
+  </script>
+</body>
+</html>

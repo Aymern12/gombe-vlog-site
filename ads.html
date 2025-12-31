@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Submit Advertisement - Gombe Vlog</title>
+  <style>
+    body { background-color: #0f0f0f; color: white; font-family: Arial, sans-serif; padding: 40px; }
+    input, textarea, select { width: 100%; padding: 10px; margin: 10px 0; border-radius: 6px; border: none; }
+    button { background-color: #00bfa5; color: white; border: none; padding: 12px; width: 100%; border-radius: 6px; font-size: 16px; cursor: pointer; }
+    button:hover { background-color: #009e88; }
+  </style>
+</head>
+<body>
+  <h2>Submit Advertisement</h2>
+  <input type="text" placeholder="Vendor Name">
+  <input type="text" placeholder="Ad Title">
+  <textarea placeholder="Ad Description"></textarea>
+  <select>
+    <option>Feed</option>
+    <option>Story</option>
+    <option>Reel</option>
+  </select>
+  <button id="submitAd">Submit</button>
+  <p id="message" style="margin-top:15px; color:#00bfa5;"></p>
+  <br><br>
+  <a href="index.html" style="color:#00bfa5;">← Back to Home</a>
+
+  <script>
+    const submitBtn = document.getElementById("submitAd");
+    const message = document.getElementById("message");
+
+    submitBtn.addEventListener("click", function(){
+      const vendor = document.querySelector('input[placeholder="Vendor Name"]').value;
+      const title = document.querySelector('input[placeholder="Ad Title"]').value;
+      const description = document.querySelector('textarea').value;
+      const type = document.querySelector('select').value;
+
+      if(vendor && title && description){
+        message.textContent = "Ad submitted successfully! 🎉";
+
+        let submissions = JSON.parse(localStorage.getItem("submissions")) || [];
+        submissions.push({ form: "Ad", data: { vendor, title, description, type } });
+        localStorage.setItem("submissions", JSON.stringify(submissions));
+
+        document.querySelector('input[placeholder="Vendor Name"]').value = "";
+        document.querySelector('input[placeholder="Ad Title"]').value = "";
+        document.querySelector('textarea').value = "";
+        document.querySelector('select').selectedIndex = 0;
+      } else {
+        message.textContent = "Please fill all fields ⚠️";
+      }
+    });
+  </script>
+</body>
+</html>
